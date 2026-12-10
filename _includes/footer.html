@@ -1,8 +1,9 @@
 <footer class="site-footer">
-  <div class="social-links">
-    <a href="https://www.artstation.com/remtromol">ArtStation</a> &bull;
-    <a href="https://github.com/remtromol">GitHub</a> &bull;
-    <a href="mailto:nfahri@live.com">Email</a>
+  <div class="footer-links">
+    <a href="https://www.artstation.com/remtromol" target="_blank" rel="noopener noreferrer">ArtStation</a>
+    <a href="https://github.com/remtromol" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="mailto:{{ site.email | default: 'nfahri@live.com' }}">Email</a>
+    <button type="button" id="copyEmailBtn" class="copy-email-btn" data-email="{{ site.email | default: 'nfahri@live.com' }}">Copy email</button>
   </div>
-  <div class="copyright">© 2026 Naufal Fakhri. All rights reserved.</div>
+  <div class="copyright">© {{ "now" | date: "%Y" }} {{ site.title | default: "Naufal Fakhri" }}</div>
 </footer>

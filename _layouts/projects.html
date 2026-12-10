@@ -2,45 +2,100 @@
 layout: default
 ---
 <main class="main-content">
-  <div class="page-spacer"> </div>
-  <h1 class="page-title">Projects Gallery</h1>
-  <p class="page-desc">Click any render to enlarge. Swipe through high-res renders, wireframe overlays, and texture passes.</p>
-
-  {% assign sorted_portfolio = site.portfolio | sort: 'order' %}
-  {% for item in sorted_portfolio %}
-  <article class="project-block" id="{{ item.title | slugify }}">
-    <div class="project-header">
-      <h2 class="project-title">{{ item.title }}</h2>
-      <p class="project-desc">{{ item.description }}</p>
+  <div class="gallery-header">
+    <div>
+      <h1 class="page-title">Projects Gallery</h1>
+      <p class="page-desc">Click any render to enlarge. Step through high-res renders, wireframe overlays, and texture passes.</p>
     </div>
+    <div class="filter-bar" role="group" aria-label="Filter projects">
+      <button type="button" class="filter-link active" data-filter="all">All</button>
+      {% assign sorted_portfolio = site.portfolio | sort: 'order' %}
+      {% assign seen_tags = "" %}
+      {% for item in sorted_portfolio %}
+        {% if item.tag %}
+          {% assign tag_slug = item.tag | slugify %}
+          {% unless seen_tags contains tag_slug %}
+            {% assign seen_tags = seen_tags | append: tag_slug | append: "," %}
+            <button type="button" class="filter-link" data-filter="{{ tag_slug }}">{{ item.tag }}</button>
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
 
-    <div class="carousel-wrapper">
-      <div class="carousel-track">
-        {% for image in item.images %}
-        <div class="carousel-slide" data-caption="{{ image.caption }}">
-          <img src="{{ image.src }}" alt="{{ image.alt }}">
+  <div class="projects-stack">
+    {% for item in sorted_portfolio %}
+      {% assign tag_slug = item.tag | default: 'other' | slugify %}
+      <article class="project-block" id="{{ item.title | slugify }}" data-category="{{ tag_slug }}" data-project-title="{{ item.title | escape }}">
+        <div class="project-header">
+          <div>
+            <h2 class="project-title">{{ item.title }}</h2>
+            <p class="project-desc">{{ item.description }}</p>
+          </div>
+          <span class="slide-counter">1 / {{ item.images.size }}</span>
         </div>
-        {% endfor %}
-      </div>
-      <div class="slide-caption">
-        <div class="caption-text-wrap"><span class="caption-text"></span></div>
-      </div>
-      <div class="carousel-nav">
-        <button class="carousel-btn btn-prev" onclick="scrollCarousel(this, -1)" aria-label="Previous slide">
-          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        </button>
-        <button class="carousel-btn btn-next" onclick="scrollCarousel(this, 1)" aria-label="Next slide">
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </button>
-      </div>
-    </div>
-  </article>
-  {% endfor %}
-</main>
-  {% include footer.html %}
 
-<!-- LIGHTBOX MODAL CONTAINER -->
-<div id="imageModal" class="image-modal" onclick="closeModal()">
-  <button class="close-btn" aria-label="Close modal" onclick="closeModal()">&times;</button>
-  <img id="modalImage" src="" alt="Enlarged view" onclick="event.stopPropagation()">
+        <div class="carousel-stage">
+          {% for image in item.images %}
+            {% assign img_src = image.src %}
+            {% unless img_src contains '://' %}
+              {% assign first_char = img_src | slice: 0 %}
+              {% if first_char != '/' %}
+                {% assign img_src = img_src | prepend: '/' %}
+              {% endif %}
+            {% endunless %}
+            <div class="carousel-slide{% if forloop.first %} active{% endif %}" data-caption="{{ image.caption | escape }}" data-src="{{ img_src | relative_url }}" data-alt="{{ image.alt | default: item.title | escape }}">
+              <img src="{{ img_src | relative_url }}" alt="{{ image.alt | default: item.title }}" loading="lazy" class="stage-img">
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="carousel-controls">
+          <p class="slide-caption">{{ item.images[0].caption }}</p>
+          <div class="carousel-actions">
+            <button type="button" class="tonal-btn" data-dir="-1">← Prev</button>
+            <button type="button" class="tonal-btn" data-enlarge="1">Enlarge</button>
+            <button type="button" class="tonal-btn" data-dir="1">Next →</button>
+          </div>
+        </div>
+
+        {% if item.images.size > 1 %}
+        <div class="thumb-strip">
+          {% for image in item.images %}
+            {% assign img_src = image.src %}
+            {% unless img_src contains '://' %}
+              {% assign first_char = img_src | slice: 0 %}
+              {% if first_char != '/' %}
+                {% assign img_src = img_src | prepend: '/' %}
+              {% endif %}
+            {% endunless %}
+            <button type="button" class="thumb-btn{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }} for {{ item.title }}">
+              <img src="{{ img_src | relative_url }}" alt="{{ image.alt | default: item.title }}" loading="lazy">
+            </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</main>
+
+<div id="imageModal" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Render Lightbox">
+  <div class="lightbox-inner">
+    <div class="lightbox-top">
+      <div>
+        <p id="lightboxProjectTitle" class="lightbox-kicker"></p>
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+      </div>
+      <button type="button" id="lightboxCloseBtn" class="text-action">Close</button>
+    </div>
+    <div class="lightbox-frame">
+      <img id="modalImage" src="" alt="Enlarged render view">
+    </div>
+    <div class="lightbox-bottom">
+      <button type="button" id="lightboxPrevBtn" class="tonal-btn">← Previous</button>
+      <span id="lightboxCounter" class="slide-counter"></span>
+      <button type="button" id="lightboxNextBtn" class="tonal-btn">Next →</button>
+    </div>
+  </div>
 </div>

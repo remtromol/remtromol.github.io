@@ -3,22 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% if page.title %}{{ page.title }} | {% endif %}Naufal Fakhri</title>
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title | default: "Naufal Fakhri" }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" onload="this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
   <meta name="darkreader-lock">
-  <link rel="apple-touch-icon" sizes="180x180" href="/image/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/image/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/image/favicon/favicon-16x16.png">
-  <link rel="manifest" href="/image/favicon/site.webmanifest">
-  {% include background.html %}
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/image/favicon/apple-touch-icon.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/image/favicon/favicon-32x32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/image/favicon/favicon-16x16.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/image/favicon/site.webmanifest' | relative_url }}">
 </head>
 <body>
+  {% include background.html %}
+
+  <div class="page-shell">
+    <header class="site-masthead">
+      <a href="{{ '/' | relative_url }}" class="brand-link">{{ site.title | default: "Naufal Fakhri" }}</a>
+      <span class="brand-role">3D Artist &amp; Generalist</span>
+    </header>
+
+    {{ content }}
+
+    {% include footer.html %}
+  </div>
+
   {% include navbar.html %}
-  {{ content }}
+  <div id="paperToast" class="paper-toast hidden" role="status" aria-live="polite"></div>
   {% include scripts.html %}
 </body>
 </html>

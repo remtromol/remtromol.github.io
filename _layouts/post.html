@@ -1,23 +1,21 @@
 ---
 layout: default
 ---
-<main class="main-content">
-  <div class="page-spacer"> </div>
+<main class="main-content post-reader">
   <div class="blog-post-topbar">
-    <a href="{{ '/blog' | relative_url }}" class="btn btn-secondary">Back to Blog</a>
+    <a href="{{ '/blog' | relative_url }}" class="text-action">← Back to Blog</a>
   </div>
 
-  <article class="blog-post">  
+  <article class="blog-post">
     <header class="blog-post-header">
-      {% if page.title %}
-        <h1 class="page-title">{{ page.title }}</h1>
-      {% endif %}
-
       {% if page.date or page.author %}
         <p class="blog-post-meta">
           {% if page.date %}{{ page.date | date: "%B %d, %Y" }}{% endif %}
           {% if page.author %}{% if page.date %} · {% endif %}{{ page.author }}{% endif %}
         </p>
+      {% endif %}
+      {% if page.title %}
+        <h1 class="post-page-title">{{ page.title }}</h1>
       {% endif %}
     </header>
 
@@ -25,6 +23,4 @@ layout: default
       {{ content }}
     </div>
   </article>
-
-  {% include footer.html %}
 </main>

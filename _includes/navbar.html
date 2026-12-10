@@ -1,10 +1,6 @@
-<aside class="navbar">
-  <div class="navbar-title">  
-    <h1 class="brand-title"><a href="/" alt="Home">Naufal Fakhri</a></h1>
-  </div>  
-  <div class="nav-links">
-    <a href="/projects"{% if page.nav == "projects" %} class="active"{% endif %}>Projects</a>
-    <a href="/about"{% if page.nav == "about" %} class="active"{% endif %}>Info</a>
-    <a href="/blog"{% if page.nav == "blog" %} class="active"{% endif %}>Blog</a>
-  </div>
-</aside>
+<nav id="bottomNav" class="bottom-nav" aria-label="Primary Navigation">
+  <a href="{{ '/' | relative_url }}" class="bottom-nav-btn{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}">Overview</a>
+  <a href="{{ '/projects' | relative_url }}" class="bottom-nav-btn{% if page.nav == 'projects' or page.url contains '/projects' %} active{% endif %}">Projects</a>
+  <a href="{{ '/about' | relative_url }}" class="bottom-nav-btn{% if page.nav == 'about' or page.url contains '/about' %} active{% endif %}">Info</a>
+  <a href="{{ '/blog' | relative_url }}" class="bottom-nav-btn{% if page.nav == 'blog' or page.url contains '/blog' %} active{% endif %}">Blog</a>
+</nav>

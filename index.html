@@ -2,40 +2,43 @@
 layout: default
 ---
 <main class="main-content">
-  <div class="page-spacer"> </div>
-  <h1 class="page-title">Crafting real-time assets, mechanical precision, and <span>immersive 3D worlds.</span></h1>
-      <section id="selected" class="portfolio-section">
-      <div class="portfolio-grid">
-        {% assign featured = site.portfolio | sort: 'order' | slice: 0, 2 %}
-        {% for item in featured %}
-        {% capture project_slug %}{{ item.title | slugify }}{% endcapture %}
-        <div class="card">
-          <a href="{{ '/projects#' | append: project_slug | relative_url }}" class="card-link" aria-label="View project {{ item.title }}">
-            <img src="{{ item.images[0].src }}" alt="{{ item.images[0].alt }}" class="card-thumb">
-            <div class="card-body">
-              <h3 class="card-title">{{ item.title }}</h3>
-              <p class="card-excerpt">{{ item.description }}</p>
-            </div>
-          </a>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
+  <section class="hero-block">
+    <h1 class="hero-title">
+      Crafting real-time assets, mechanical precision, and <em>immersive 3D worlds.</em>
+    </h1>
+  </section>
 
-    <div class="cta-group">
-      <a href="/projects" class="btn btn-secondary">View All Projects →</a>
-    </div>
-    
+  <section id="selected" class="selected-grid">
+    {% assign featured = site.portfolio | sort: 'order' | slice: 0, 2 %}
+    {% for item in featured %}
+      {% capture project_slug %}{{ item.title | slugify }}{% endcapture %}
+      {% assign first_img = item.images[0].src %}
+      {% unless first_img contains '://' %}
+        {% assign first_char = first_img | slice: 0 %}
+        {% if first_char != '/' %}
+          {% assign first_img = first_img | prepend: '/' %}
+        {% endif %}
+      {% endunless %}
+      <a href="{{ '/projects#' | append: project_slug | relative_url }}" class="work-card" aria-label="View project {{ item.title }}">
+        <div class="work-media">
+          <img src="{{ first_img | relative_url }}" alt="{{ item.images[0].alt | default: item.title }}" loading="lazy">
+        </div>
+        <h2 class="work-title">{{ item.title }}</h2>
+        <p class="work-excerpt">{{ item.description }}</p>
+      </a>
+    {% endfor %}
+  </section>
+
+  <div class="cta-row">
+    <a href="{{ '/projects' | relative_url }}" class="text-action">View all projects <span aria-hidden="true">→</span></a>
+  </div>
+
+  <section class="intro-block">
     <p class="intro-text">
       Welcome to my digital workspace. I specialize in hard-surface vehicle modeling, game-ready environment assets, and optimized real-time workflows. Bringing historical accuracy and detailed craftsmanship into modern pipelines.
     </p>
-    <div class="intro-badges">
-      <span class="badge">Blender</span>
-      <span class="badge">Photoshop</span>
-      <span class="badge">Affinity</span>
-      <span class="badge">Solidworks</span>
-      <span class="badge">Unity</span>
-      <span class="badge">Unreal Engine</span>
-    </div>
-    {% include footer.html %}
-  </main>
+    <p class="intro-tools">
+      Blender &nbsp;·&nbsp; Photoshop &nbsp;·&nbsp; Affinity &nbsp;·&nbsp; Solidworks &nbsp;·&nbsp; Unity &nbsp;·&nbsp; Unreal Engine
+    </p>
+  </section>
+</main>
