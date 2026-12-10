@@ -731,12 +731,12 @@ a {
   align-items: center;
   gap: 0.45rem;
   padding: 0.65rem 0.9rem;
-  background-color: rgba(18, 26, 36, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(38, 55, 74, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: none;
   border-radius: 999px;
-  box-shadow: var(--shadow-float);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(0, 0, 0, 0.4);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
   max-width: calc(100vw - 1.5rem);
   overflow-x: auto;
@@ -749,7 +749,7 @@ a {
 }
 
 .bottom-nav-btn {
-  color: var(--ink-muted);
+  color: #c8d7e6;
   padding: 0.72rem 1.45rem;
   font-size: 1rem;
   font-weight: 400;
@@ -760,13 +760,14 @@ a {
 }
 
 .bottom-nav-btn:hover {
-  color: var(--ink);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .bottom-nav-btn.active {
-  color: var(--ink);
-  font-weight: 500;
-  background-color: var(--accent-soft);
+  color: #101923;
+  font-weight: 600;
+  background-color: #dce9f5;
 }
 
 /* Lightbox Modal */
